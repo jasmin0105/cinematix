@@ -1,0 +1,11 @@
+{
+  "name": "cinematix",
+  "private": true,
+  "workspaces": ["backend"],
+  "scripts": {
+    "dev": "npm run dev -w backend",
+    "test": "npm test -w backend",
+    "build": "npm run build -w backend"
+  },
+  "engines": { "node": ">=20" }
+}

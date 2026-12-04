@@ -21,7 +21,7 @@
 
 1. Скачайте проект:
    ```bash
-   git clone <URL-репозитория>
+   git clone https://github.com/jasmin0105/cinematix.git
    cd cinematix
    ```
 2. Установите зависимости:

@@ -2,6 +2,8 @@ import type pg from "pg";
 import { createPool } from "../src/db/pool.js";
 import { migrate } from "../src/db/migrate.js";
 
+process.env.JWT_SECRET ??= "test-secret-test-secret-123";
+
 export const dbUrl = process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL;
 
 // Чистая база: удаляем схему целиком и накатываем миграции заново.

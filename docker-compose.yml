@@ -16,5 +16,30 @@ services:
       timeout: 3s
       retries: 10
 
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: cinematix-backend
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://cinematix:cinematix@db:5432/cinematix
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-string}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: cinematix-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
 volumes:
   dbdata:

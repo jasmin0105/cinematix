@@ -27,3 +27,5 @@
 1. `git status` и `git log -n 5 --oneline` — убедиться, что нет лишних несохранённых файлов и история чистая.
 2. `docker compose up --build -d && docker compose ps` — проверить, что `db`, `backend` и `frontend` подняты, а БД в статусе `healthy`.
 3. Открыть `http://localhost:8080` в браузере и `http://localhost:3000/health` для проверки API.
+
+<-5 demo check -->

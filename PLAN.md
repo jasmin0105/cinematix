@@ -7,17 +7,17 @@
 
 | Этап | День | Что делаем | Что можно запустить после этапа |
 |------|------|------------|----------------------------------|
-| [сделано 03.12] 0. Каркас | 1 | Репозиторий, backend (Express + TypeScript), `/health`, первый тест, README | `npm test`, `npm run dev` |
-| [сделано 03.12] 1. База данных | 2 | Docker Compose с PostgreSQL, SQL-миграции (свой раннер на `pg`), сид: таблицы, ограничения, индекс против двойной продажи | `docker compose up -d db`, `npm run db:migrate`, `npm run db:seed` |
-| [сделано 03.12] 2. Аутентификация | 3-4 | Регистрация, вход, выход, JWT в httpOnly-cookie, argon2id, роли | `POST /api/auth/*`, тесты |
-| [ ] 3. Каталог (публичное API) | 5-6 | Кинотеатры, фильмы, сеансы, поиск, схема мест со статусами | `GET /api/screenings`, тесты |
+| [x] 0. Каркас | 1 | Репозиторий, backend (Express + TypeScript), `/health`, первый тест, README | `npm test`, `npm run dev` |
+| [x] 1. База данных | 2 | Docker Compose с PostgreSQL, SQL-миграции (свой раннер на `pg`), сид: таблицы, ограничения, индекс против двойной продажи | `docker compose up -d db`, `npm run db:migrate`, `npm run db:seed` |
+| [x] 2. Аутентификация | 3-4 | Регистрация, вход, выход, JWT в httpOnly-cookie, argon2id, роли | `POST /api/auth/*`, тесты |
+| [~] 3. Каталог (публичное API) | 5-6 | Кинотеатры, фильмы, сеансы, поиск, схема мест со статусами | `GET /api/screenings`, тесты каталога |
 | [ ] 4. Бронирование | 7-9 | Транзакция, Idempotency-Key, защита от гонок, отмена до дедлайна, мои брони | `POST /api/bookings`, тест на конкурентность |
 | [ ] 5. Менеджер | 10-12 | Залы и схемы, фильмы, расписание, проверка пересечений (EXCLUDE) | `/api/manager/*` |
 | [ ] 6. Админ | 13 | Кинотеатры, менеджеры, деактивация | `/api/admin/*` |
-| [готово ] 7. Frontend: каркас и каталог | 14-16 | React + Vite, роутинг, список сеансов, страница сеанса | `npm run dev` во frontend |
+| [~] 7. Frontend: каркас и каталог | 14-16 | React + Vite, роутинг, список сеансов, страница сеанса, mock-режим и тесты | `npm run dev` во frontend, `npm test -w frontend` |
 | [ ] 8. Frontend: бронирование | 17-19 | Выбор мест, подтверждение, мои брони, отмена | сквозной сценарий в браузере |
 | [ ] 9. Frontend: менеджер и админ | 20-22 | Формы расписания, управление | полный интерфейс |
-| [ ] 10. Docker и CI | 23 | Dockerfile, Nginx, GitHub Actions | `docker compose up` поднимает всё |
+| [x] 10. Docker и CI | 23 | Dockerfile, Nginx, единый `docker-compose.yml`, GitHub Actions | `docker compose up --build -d` поднимает `db`, `backend` и `frontend` |
 | [ ] 11. E2E и защита | 24 | Playwright, финальная проверка критериев AC-1..AC-12 | `npm run e2e` |
 
 Сроки ориентировочные. Если этап не успеваем, он переносится, остальные сдвигаются.
@@ -31,4 +31,4 @@
 5. Поставить `[x]` в этой таблице.
 6. `git push`.
 
-Формат сообщений коммитов: `stage-N: что сделано` (например, `stage-1: add tickets table and unique index`).
+Формат сообщений коммитов: `stage-N: что сделано` (например, `stage-10: add docker compose and readme guide`).

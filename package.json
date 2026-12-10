@@ -2,16 +2,24 @@
   "name": "cinematix",
   "private": true,
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "dev": "npm run dev -w backend",
-    "test": "npm test -w backend",
-    "build": "npm run build -w backend",
+    "test": "npm test -w backend && npm test -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
     "db:migrate": "npm run db:migrate -w backend",
-    "db:seed": "npm run db:seed -w backend"
+    "db:seed": "npm run db:seed -w backend",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:mock": "npm run dev:mock -w frontend"
   },
   "engines": {
     "node": ">=20"
+  },
+  "overrides": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   }
 }

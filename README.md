@@ -31,3 +31,4 @@
 <-5 demo check -->
 
 - Демо-проверка CI в GitHub Actions.
+- Проверка CI в прямом эфире.

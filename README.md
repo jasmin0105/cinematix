@@ -29,3 +29,5 @@
 3. Открыть `http://localhost:8080` в браузере и `http://localhost:3000/health` для проверки API.
 
 <-5 demo check -->
+
+- Демо-проверка CI в GitHub Actions.
